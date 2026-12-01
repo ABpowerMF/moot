@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/moot-core", "crates/moot-net", "crates/moot-node", "crates/moot-fuzz", "apps/desktop/src-tauri"]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+lto = "thin"

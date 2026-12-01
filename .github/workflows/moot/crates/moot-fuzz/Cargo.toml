@@ -1,0 +1,12 @@
+[package]
+name = "moot-fuzz"
+description = "Fuzz harnesses for Moot: everything that reads data from other people"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+moot-core = { path = "../moot-core" }
+moot-net = { path = "../moot-net" }
+arbitrary = { version = "1", features = ["derive"] }

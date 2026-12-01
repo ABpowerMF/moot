@@ -1,0 +1,20 @@
+[package]
+name = "moot-net"
+description = "Moot networking prototype: peer-to-peer community sync over Iroh (QUIC, dial by key, relay fallback)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+moot-core = { path = "../moot-core" }
+iroh = "1"
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+postcard = { version = "1", features = ["alloc"] }
+tracing = "0.1"
+base64 = "0.22"
+
+[features]
+# Lets tests run peers through a local relay with a self-signed certificate. Never enable in releases.
+test-relay = ["iroh/test-utils"]
